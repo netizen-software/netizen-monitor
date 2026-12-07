@@ -331,6 +331,13 @@ button:disabled {
   border: 1px solid #3b433c;
   border-radius: 4px;
 }
+#view-repositories.active {
+  display: grid;
+  grid-template-rows: 42px 42px minmax(0, 1fr);
+}
+#view-repositories .table-wrap {
+  height: 100%;
+}
 #repository-name {
   width: 180px;
 }
