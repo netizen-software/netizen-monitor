@@ -1,7 +1,7 @@
 :root {
   color: #d8ded7;
   background: #111311;
-  font-family: 'IBM Plex Sans', 'Roboto', 'Noto Sans', sans-serif;
+  font-family: "IBM Plex Sans", "Roboto", "Noto Sans", sans-serif;
   --lime: #b8d45c;
   --panel: #1a1d1b;
   --panel-2: #202421;
@@ -304,7 +304,38 @@ button:disabled {
   background: #1d211f;
 }
 .cleaner-list input {
-  accent-color: var(--lime);
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  position: relative;
+  margin: 0;
+  appearance: none;
+  background: #111311;
+  border: 1px solid #566158;
+  border-radius: 3px;
+  cursor: pointer;
+}
+.cleaner-list input:hover {
+  border-color: #8e9a90;
+}
+.cleaner-list input:focus-visible {
+  outline: 2px solid rgba(184, 212, 92, 0.5);
+  outline-offset: 2px;
+}
+.cleaner-list input:checked {
+  background: var(--lime);
+  border-color: var(--lime);
+}
+.cleaner-list input:checked::after {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 2px;
+  width: 5px;
+  height: 9px;
+  border: solid #151812;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
 }
 .cleaner-list span {
   display: flex;
