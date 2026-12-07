@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Netizen Monitor</title>
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="sidebar">
+        <div class="brand-mark">NM</div>
+        <nav aria-label="Monitor sections">
+          <button
+            class="nav-button active"
+            data-view="resources"
+            title="Resources"
+            aria-label="Resources"
+          >
+            <i data-lucide="activity"></i>
+          </button>
+          <button class="nav-button" data-view="processes" title="Processes" aria-label="Processes">
+            <i data-lucide="list-tree"></i>
+          </button>
+          <button class="nav-button" data-view="services" title="Services" aria-label="Services">
+            <i data-lucide="server"></i>
+          </button>
+          <button class="nav-button" data-view="cleaner" title="Cleaner" aria-label="Cleaner">
+            <i data-lucide="broom"></i>
+          </button>
+          <button
+            class="nav-button"
+            data-view="repositories"
+            title="Repositories"
+            aria-label="Repositories"
+          >
+            <i data-lucide="package-open"></i>
+          </button>
+        </nav>
+        <span class="linux-mark">LINUX</span>
+      </aside>
+
+      <header class="topbar">
+        <div>
+          <span class="brand">NETIZEN MONITOR</span>
+          <span id="view-title" class="view-title">Resources</span>
+        </div>
+        <span id="status-message" class="status-message">Ready</span>
+      </header>
+
+      <section class="content">
+        <section class="view active" id="view-resources">
+          <div class="metric-grid">
+            <article class="metric-card">
+              <span class="metric-label">CPU usage</span><strong id="cpu-value">0%</strong
+              ><canvas id="cpu-chart"></canvas>
+            </article>
+            <article class="metric-card">
+              <span class="metric-label">RAM usage</span><strong id="ram-value">0%</strong
+              ><canvas id="ram-chart"></canvas>
+            </article>
+          </div>
+          <div class="memory-detail"><span id="ram-detail">0 B / 0 B</span></div>
+        </section>
+
+        <section class="view" id="view-processes">
+          <div class="view-toolbar">
+            <button id="terminate-process" class="danger-button" disabled>
+              <i data-lucide="square"></i>Terminate
+            </button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>PID</th>
+                  <th>Name</th>
+                  <th>State</th>
+                  <th>Resident memory</th>
+                </tr>
+              </thead>
+              <tbody id="process-table"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="view" id="view-services">
+          <div id="systemd-unavailable" class="notice" hidden>
+            Systemd is unavailable. Services management is disabled.
+          </div>
+          <div id="service-controls" class="view-toolbar">
+            <button data-service-action="start" class="action-button" disabled>Start</button>
+            <button data-service-action="stop" class="action-button" disabled>Stop</button>
+            <button data-service-action="enable" class="action-button" disabled>Enable</button>
+            <button data-service-action="disable" class="action-button" disabled>Disable</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Service</th>
+                  <th>Runtime</th>
+                  <th>Enablement</th>
+                </tr>
+              </thead>
+              <tbody id="service-table"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="view" id="view-cleaner">
+          <div class="cleaner-list">
+            <label
+              ><input type="checkbox" data-cleaner="packageArchives" /><span
+                ><strong>Package archives</strong><small id="packageArchives-size">0 B</small></span
+              ></label
+            >
+            <label
+              ><input type="checkbox" data-cleaner="crashReports" /><span
+                ><strong>Crash reports</strong><small id="crashReports-size">0 B</small></span
+              ></label
+            >
+            <label
+              ><input type="checkbox" data-cleaner="rotatedLogs" /><span
+                ><strong>Rotated logs</strong><small id="rotatedLogs-size">0 B</small></span
+              ></label
+            >
+            <label
+              ><input type="checkbox" data-cleaner="applicationCaches" /><span
+                ><strong>Application caches</strong
+                ><small id="applicationCaches-size">0 B</small></span
+              ></label
+            >
+            <label
+              ><input type="checkbox" data-cleaner="desktopTrash" /><span
+                ><strong>Desktop trash</strong><small id="desktopTrash-size">0 B</small></span
+              ></label
+            >
+          </div>
+          <button id="run-cleaner" class="primary-button">
+            <i data-lucide="trash-2"></i>Clean selected
+          </button>
+        </section>
+
+        <section class="view" id="view-repositories">
+          <form id="repository-form" class="repository-form">
+            <input
+              id="repository-name"
+              name="name"
+              placeholder="Repository name"
+              autocomplete="off"
+            />
+            <input id="repository-url" name="url" placeholder="Repository URL" autocomplete="off" />
+            <button type="submit" class="primary-button"><i data-lucide="plus"></i>Add</button>
+          </form>
+          <div class="view-toolbar">
+            <button data-repository-action="enable" class="action-button" disabled>Enable</button>
+            <button data-repository-action="disable" class="action-button" disabled>Disable</button>
+            <button data-repository-action="delete" class="danger-button" disabled>
+              <i data-lucide="trash-2"></i>Delete
+            </button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>URL</th>
+                  <th>State</th>
+                </tr>
+              </thead>
+              <tbody id="repository-table"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,52 @@
+{
+  "name": "netizen-monitor",
+  "version": "0.1.0",
+  "description": "A Linux system monitor and management tool built with TypeScript and Electron.",
+  "author": "Netizen Software",
+  "desktopName": "netizen-monitor",
+  "main": "./out/main/index.js",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "build": "npm run compile && electron-builder --linux AppImage && node -e \"const fs=require('node:fs'); for (const path of ['build/linux-unpacked','build/builder-effective-config.yaml','build/builder-debug.yml','build/latest-linux.yml']) fs.rmSync(path,{recursive:true,force:true})\"",
+    "compile": "electron-vite build",
+    "dev": "electron-vite dev",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "tsc --noEmit"
+  },
+  "build": {
+    "appId": "software.netizen.monitor",
+    "productName": "Netizen Monitor",
+    "artifactName": "Netizen-Monitor-${version}.AppImage",
+    "directories": {
+      "output": "build"
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "category": "System"
+    }
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@types/node": "^24.10.1",
+    "@typescript-eslint/eslint-plugin": "^8.46.3",
+    "@typescript-eslint/parser": "^8.46.3",
+    "electron": "^44.4.5",
+    "electron-builder": "^26.0.12",
+    "electron-vite": "^5.0.0",
+    "eslint": "^9.39.1",
+    "prettier": "^3.8.2",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.70.1",
+    "vite": "^7.2.6"
+  },
+  "dependencies": {
+    "lucide": "^1.47.0"
+  }
+}
