@@ -2,6 +2,9 @@
 
 Netizen Monitor is a Linux system monitor and management tool built with TypeScript and Electron.
 
+<img width="612" alt="Screenshot From 2026-12-06 23-34-57" src="https://github.com/user-attachments/assets/0ddd4a9d-a869-40c9-a14b-997b9a0d5fd1" />
+
+
 ## Features
 
 - Live CPU and RAM usage graphs from `/proc`
